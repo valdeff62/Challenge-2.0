@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Challenge 2.0 – La course des commissariats</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#071526;--bg2:#0d2340;--card:#12294a;--line:#233f66;--tx:#eaf1fb;--mut:#8fa5c4;--cy:#19c3ff;--co:#ff5a3c;--gold:#ffc83d}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 Barlow,system-ui,sans-serif}
+h1,h2,h3{font-family:'Barlow Condensed',sans-serif;margin:0;line-height:1}
+a{color:inherit}
+nav.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:18px;padding:12px 20px;background:rgba(7,21,38,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.top b{font:800 26px 'Barlow Condensed';margin-right:auto}nav.top b span{color:var(--co)}
+nav.top a{text-decoration:none;color:var(--mut);font-weight:600;font-size:15px}nav.top a:hover{color:var(--tx)}
+@media(max-width:700px){nav.top a:not(.cta){display:none}}
+.btn{font:600 16px Barlow;border:0;border-radius:30px;padding:12px 24px;cursor:pointer;background:var(--co);color:#fff;text-decoration:none;display:inline-block}
+.btn.o{background:transparent;border:2px solid var(--cy);color:var(--cy)}.btn.s{padding:7px 14px;font-size:14px;background:var(--line)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.hero{position:relative;overflow:hidden;background:var(--bg2)}
+.hero svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.hero .in{position:relative;padding:70px 18px 54px;max-width:1080px;margin:0 auto}
+.hero h1{font-size:clamp(64px,14vw,150px);font-weight:800;letter-spacing:1px;text-shadow:0 4px 24px rgba(0,0,0,.4)}
+.hero h1 em{color:var(--co);font-style:normal}
+.hero p{max-width:520px;font-size:19px;margin:14px 0 24px}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.stat{background:rgba(7,21,38,.78);border:1px solid var(--line);border-radius:14px;padding:14px 22px;min-width:150px}
+.stat b{display:block;font:800 40px 'Barlow Condensed'}.stat small{color:var(--mut)}
+.stat.don{border-color:var(--gold)}.stat.don b{color:var(--gold)}
+section.s{padding:56px 0}section.alt{background:var(--bg2)}
+h2{font-size:clamp(36px,6vw,54px);font-weight:800;margin-bottom:6px}.sub{color:var(--mut);margin:0 0 26px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}.chips button{font:600 14px Barlow;border:1px solid var(--line);background:transparent;color:var(--mut);border-radius:20px;padding:6px 14px;cursor:pointer}.chips button.on{background:var(--cy);color:#04111f;border-color:var(--cy)}
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:10px;max-width:640px;margin:0 auto}
+.pd{flex:1;text-align:center}.pd img,.pd .ph{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid var(--cy);margin:0 auto 8px;display:block;background:var(--card)}
+.pd.p1 img,.pd.p1 .ph{border-color:var(--gold);width:104px;height:104px}
+.pd .bar{border-radius:12px 12px 0 0;background:linear-gradient(var(--cy),#0a6f99);display:flex;align-items:flex-start;justify-content:center;font:800 54px 'Barlow Condensed';padding-top:6px}
+.pd.p1 .bar{height:190px;background:linear-gradient(var(--gold),#b98a00);color:#2a1d00}.pd.p2 .bar{height:140px}.pd.p3 .bar{height:100px}
+.pd b{display:block;font:800 20px 'Barlow Condensed'}.pd small{color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.team{background:var(--card);border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.team .im{position:relative;aspect-ratio:16/10;background:linear-gradient(135deg,#0d3a63,#12294a);display:flex;align-items:center;justify-content:center;font-size:44px}
+.team .im img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.team .rk{position:absolute;top:10px;left:10px;background:var(--co);border-radius:20px;padding:2px 12px;font:800 20px 'Barlow Condensed'}
+.team .bd{padding:14px 16px 16px}.team h3{font-size:26px}.team small{color:var(--mut)}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.kv div{background:var(--bg);border-radius:10px;padding:8px 10px}.kv b{display:block;font:800 22px 'Barlow Condensed'}.kv span{font-size:12px;color:var(--mut)}
+.kv .pt{grid-column:1/-1;background:var(--cy);color:#04111f}.kv .pt span{color:#04354c}
+.feed{columns:3 250px;column-gap:16px}
+.post{break-inside:avoid;background:var(--card);border-radius:14px;overflow:hidden;margin-bottom:16px;border:1px solid var(--line)}
+.post img{width:100%;display:block;cursor:zoom-in}.post div{padding:10px 14px}.post small{color:var(--mut)}
+.tag{background:var(--gold);color:#2a1d00;border-radius:10px;padding:1px 8px;font-size:12px;font-weight:600}
+.forms{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}.box h3{font-size:30px;margin-bottom:12px}
+form{display:grid;gap:12px}label{display:grid;gap:4px;font-weight:600;font-size:14px}
+input,select{font:16px Barlow;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--tx);width:100%}
+.note{color:var(--mut);font-size:14px}.hide{display:none}
+.row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.row .nm{flex:1}
+.rkst .row b{font:800 24px 'Barlow Condensed'}
+footer{padding:26px;text-align:center;color:var(--mut);border-top:1px solid var(--line)}
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--gold);color:#2a1d00;font-weight:600;padding:10px 18px;border-radius:30px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:50}#toast.on{opacity:1}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:60;display:none;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}.lb.on{display:flex}.lb img{max-width:100%;max-height:100%;border-radius:8px}
+#cfgmsg{background:#ffd966;color:#000;padding:10px 18px;text-align:center}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<script>
+function showErr(m){var d=document.getElementById('jserr');if(!d){d=document.createElement('div');d.id='jserr';d.style.cssText='background:#b00020;color:#fff;padding:12px;font:14px sans-serif;white-space:pre-wrap';document.body.insertBefore(d,document.body.firstChild)}d.textContent+='Erreur : '+m+'\n'}
+window.addEventListener('error',function(e){if(!e.message)return;showErr(e.message+(e.filename?' ('+e.filename.split('/').pop()+':'+e.lineno+')':''))},true);
+window.addEventListener('unhandledrejection',function(e){showErr(String(e.reason&&e.reason.message||e.reason))});
+</script>
+<div id="cfgmsg" class="hide"></div>
+<nav class="top"><b>CHALLENGE <span>2.0</span></b><a href="#podium">Podium</a><a href="#equipes">Équipes</a><a href="#actu">Fil d'actualité</a><a class="btn cta" href="#participer">Participer</a></nav>
+
+<header class="hero" id="accueil">
+<svg class="bg" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1f3d"/><stop offset=".6" stop-color="#7a3b5e"/><stop offset="1" stop-color="#ff8a4c"/></linearGradient></defs>
+<rect width="1200" height="520" fill="url(#sk)"/><circle cx="880" cy="330" r="110" fill="#ffc83d" opacity=".9"/>
+<path d="M0 400 Q200 330 420 390 T820 380 T1200 360 V520 H0Z" fill="#0c2a4d"/>
+<path d="M0 450 Q300 410 640 445 T1200 430 V520 H0Z" fill="#071526"/>
+<path d="M430 520 L690 440 L720 440 L760 520Z" fill="#1a2f4d"/><path d="M600 520 L705 440" stroke="#ffc83d" stroke-width="3" stroke-dasharray="14 12"/>
+<g fill="#071526" stroke="#071526" stroke-linecap="round" stroke-width="7">
+<g transform="translate(940,300)"><circle cx="0" cy="0" r="12" stroke="none"/><path d="M0 14 L-6 60 M-6 30 L-30 44 M-4 30 L22 18 M-6 60 L-34 78 L-52 72 M-6 60 L14 88 L10 112" fill="none"/></g>
+<g transform="translate(1030,330) scale(.85)"><circle cx="0" cy="0" r="12" stroke="none"/><path d="M0 14 L-6 60 M-6 30 L-30 44 M-4 30 L22 18 M-6 60 L-34 78 L-52 72 M-6 60 L14 88 L10 112" fill="none"/></g>
+<g transform="translate(830,345) scale(.7)"><circle cx="0" cy="0" r="12" stroke="none"/><path d="M0 14 L-6 60 M-6 30 L-30 44 M-4 30 L22 18 M-6 60 L-34 78 L-52 72 M-6 60 L14 88 L10 112" fill="none"/></g></g>
+</svg>
+<div class="in"><h1>CHALLENGE <em>2.0</em></h1>
+<p>Un mois de course, tous les commissariats du département. Chaque kilomètre compte, chaque équipe a sa chance.</p>
+<p id="dates" style="font-weight:600;color:var(--gold);margin:-8px 0 20px"></p>
+<a class="btn" href="#participer">Ajouter ma course</a> <a class="btn o" href="#podium">Voir le podium</a>
+<div class="stats"><div class="stat don"><b id="sDon">0 €</b><small>de dons récoltés</small></div><div class="stat"><b id="sKm">0</b><small>kilomètres parcourus</small></div><div class="stat"><b id="sRuns">0</b><small>courses enregistrées</small></div></div></div>
+</header>
+
+<section class="s" id="podium"><div class="wrap">
+<h2>Le podium</h2><p class="sub">Classement par points par personne : les petites équipes jouent à armes égales.</p>
+<div class="chips" id="chips"></div><div class="podium" id="pod"></div>
+<div class="rkst" style="margin-top:36px"><h3 style="font-size:28px;margin-bottom:6px">Classement par commissariat</h3><div id="rkSt"></div></div>
+</div></section>
+
+<section class="s alt" id="equipes"><div class="wrap">
+<h2>Les équipes</h2><p class="sub">Points = (km + bonus photo de groupe + points de dons) ÷ effectif.</p>
+<div class="grid" id="teams"></div></div></section>
+
+<section class="s" id="actu"><div class="wrap">
+<h2>Fil d'actualité</h2><p class="sub">Les photos publiées par les équipes après chaque course.</p>
+<div class="feed" id="feed"></div></div></section>
+
+<section class="s alt" id="participer"><div class="wrap">
+<h2>Participer</h2><p class="sub">Ajoutez votre course ou faites un don à votre service.</p>
+<div class="forms">
+<div class="box"><h3>Ma course</h3><form id="runForm">
+<label>Mon service<select id="rTeam" required></select></label>
+<label>Prénom / pseudo<input id="rName" required maxlength="30"></label>
+<label>Kilomètres<input id="rKm" type="number" step="0.01" min="0.1" max="300" required></label>
+<label>Temps (minutes)<input id="rMin" type="number" min="1" max="1500" required></label>
+<label>Capture d'écran de la performance<input id="rShot" type="file" accept="image/*" required></label>
+<label>Photo de groupe (bonus, facultatif)<input id="rGroup" type="file" accept="image/*"></label>
+<button class="btn">Enregistrer la course</button></form></div>
+<div class="box"><h3>Faire un don</h3><p class="note" id="donNote"></p><form id="donForm">
+<label>Service bénéficiaire<select id="dTeam" required></select></label>
+<label>Montant (€)<input id="dAmt" type="number" min="1" step="1" required></label>
+<label>Donateur<input id="dName" required maxlength="30"></label>
+<button class="btn">Enregistrer le don</button></form></div>
+</div></div></section>
+
+<section class="s hide" id="admin"><div class="wrap">
+<h2>Administration</h2>
+<div id="admLock"><form id="pinForm" style="max-width:320px"><label>Code administrateur<input id="pin" type="password" required></label><button class="btn">Déverrouiller</button></form></div>
+<div id="admBody" class="hide"><p style="text-align:right;margin:0 0 12px"><button class="btn s" id="logout">Se déconnecter</button></p><div class="forms">
+<div class="box"><h3>Ajouter un service</h3><form id="teamForm">
+<label>Commissariat<input id="tSt" required></label><label>Service<input id="tSv" required></label>
+<label>Effectif<input id="tN" type="number" min="1" required></label>
+<label>Image de présentation<input id="tImg" type="file" accept="image/*"></label>
+<button class="btn">Ajouter</button></form><div id="teamList"></div></div>
+<div class="box"><h3>Paramètres</h3><form id="cfgForm">
+<label>Début du challenge<input id="cStart" type="date" required></label>
+<label>Fin du challenge<input id="cEnd" type="date" required></label>
+<label>Bonus photo de groupe (points)<input id="cBonus" type="number" min="0" step="0.5" required></label>
+<label>Points par euro donné<input id="cEuro" type="number" min="0" step="0.1" required></label>
+<label>Nouveau code admin<input id="cPin" placeholder="inchangé si vide"></label>
+<button class="btn">Enregistrer</button></form>
+<h3 style="margin-top:20px">Export du classement</h3><p class="note">Image JPG : le podium, puis toutes les autres équipes avec points, kilomètres et dons.</p><button class="btn" id="expBtn" type="button">Télécharger en JPG</button>
+<h3 style="margin-top:20px">Courses</h3><div id="admRuns"></div></div></div></div>
+</div></section>
+<footer>Challenge 2.0 · <a href="#admin" id="admLink">Administration</a></footer>
+<div id="lb" class="lb" role="dialog" aria-label="Image"><img id="lbi" alt=""></div>
+<div id="toast"></div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getFirestore,collection,doc,onSnapshot,addDoc,setDoc,deleteDoc,serverTimestamp,query,orderBy} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const firebaseConfig = {
+  apiKey: "AIzaSyD_tfpCLufipty_Vdd9zcTroHkJHXOtEuw",
+  authDomain: "challenge-2-0.firebaseapp.com",
+  projectId: "challenge-2-0",
+  storageBucket: "challenge-2-0.firebasestorage.app",
+  messagingSenderId: "538558816803",
+  appId: "1:538558816803:web:27a23e5c750dde8b1f8796"
+};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2600)};
+const fbErr=e=>{const c=e.code||'';const m=$('#cfgmsg');m.classList.remove('hide');
+ m.textContent=c==='delai-depasse'?"⚠ NON ENREGISTRÉ : le serveur Firestore ne répond pas. Dans la console Firebase, créez la base Firestore Database (Build > Firestore Database > Créer une base de données, mode test), puis rechargez.":c.includes('permission')?"⚠ NON ENREGISTRÉ : les règles Firestore refusent l'écriture. Onglet Règles : allow read, write: if true;":'⚠ Erreur Firebase ('+(c||e.message)+')';
+ toast('Non enregistré !')};
+const wt=p=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r({code:'delai-depasse'}),8000))]);
+const save=(p,ok)=>wt(p).then(()=>toast(ok+' ✔'),fbErr);
+if(!firebaseConfig.projectId){$('#cfgmsg').classList.remove('hide');$('#cfgmsg').textContent="Firebase n'est pas configuré dans index.html."}
+let db;try{db=getFirestore(initializeApp(firebaseConfig.projectId?firebaseConfig:{projectId:'demo',apiKey:'x'}))}catch(e){showErr('Initialisation Firebase : '+e.message)}
+let teams=[],runs=[],dons=[],cfg={start:'2027-01-01',end:'2027-01-31',bonus:2,euro:0.5,pin:'1234'},period='all',admin=false;
+const weekOf=ts=>{const t=ts?.toMillis?ts.toMillis():Date.now();return Math.floor((t-new Date(cfg.start+'T00:00:00').getTime())/6048e5)+1};
+const inP=r=>period==='all'||weekOf(r.ts)==period;
+const fd=d=>d?new Date(d+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}):'';
+const fmt=n=>Number(n).toLocaleString('fr-FR',{maximumFractionDigits:1});
+function scores(p=period){
+ const inP=r=>p==='all'||weekOf(r.ts)==p;
+ const m={};teams.forEach(t=>m[t.id]={t,km:0,bonus:0,don:0,eur:0,nd:0,photos:0});
+ runs.filter(inP).forEach(r=>{const x=m[r.teamId];if(!x)return;x.km+=r.km;x.photos+=r.group?2:1;if(r.group)x.bonus+=cfg.bonus});
+ dons.filter(inP).forEach(d=>{const x=m[d.teamId];if(x){x.nd++;x.eur+=d.amount;x.don+=d.amount*cfg.euro}});
+ return Object.values(m).map(x=>({...x,total:x.km+x.bonus+x.don,per:(x.km+x.bonus+x.don)/x.t.size})).sort((a,b)=>b.per-a.per);
+}
+const tn=id=>{const t=teams.find(t=>t.id===id);return t?`${t.service} · ${t.station}`:'?'};
+const img=(t,c)=>t.img?`<img class="${c}" src="${t.img}" alt="">`:`<div class="${c==='ph'?'ph':''}" ${c==='ph'?'style="display:flex;align-items:center;justify-content:center;font-size:34px"':''}>🏃</div>`;
+function render(){
+ const sc=scores();
+ $('#sDon').textContent=fmt(dons.reduce((a,d)=>a+d.amount,0))+' €';
+ $('#sKm').textContent=fmt(runs.reduce((a,r)=>a+r.km,0));
+ $('#sRuns').textContent=runs.length;
+ const weeks=Math.min(6,Math.max(5,...runs.map(r=>weekOf(r.ts))));
+ $('#chips').innerHTML=[['all','Total'],...Array.from({length:weeks},(_,i)=>[i+1,'Semaine '+(i+1)])].map(([v,l])=>`<button data-p="${v}" class="${String(v)===String(period)?'on':''}">${l}</button>`).join('');
+ const top=sc.slice(0,3);
+ $('#pod').innerHTML=top.length?[1,0,2].filter(i=>top[i]).map(i=>{const x=top[i];return `<div class="pd p${i+1}">${img(x.t,'ph')}<b>${esc(x.t.service)}</b><small>${fmt(x.per)} pts/pers.</small><div class="bar">${i+1}</div></div>`}).join(''):'<p class="note" style="text-align:center">Le podium apparaîtra dès les premiers services ajoutés.</p>';
+ const st={};sc.forEach(x=>{const s=st[x.t.station]??={n:x.t.station,tot:0,size:0};s.tot+=x.total;s.size+=x.t.size});
+ $('#rkSt').innerHTML=Object.values(st).sort((a,b)=>b.tot/b.size-a.tot/a.size).map((s,i)=>`<div class="row"><b>${i+1}</b><div class="nm">${esc(s.n)}<br><span class="note">${s.size} pers.</span></div><b>${fmt(s.tot/s.size)} pts/pers.</b></div>`).join('');
+ $('#teams').innerHTML=sc.map((x,i)=>`<article class="team"><div class="im">${x.t.img?`<img src="${x.t.img}" alt="">`:'🏃'}<span class="rk">#${i+1}</span></div><div class="bd"><h3>${esc(x.t.service)}</h3><small>${esc(x.t.station)} · ${x.t.size} pers.</small><div class="kv"><div class="pt"><b>${fmt(x.total)}</b><span>points accumulés (${fmt(x.per)} / pers.)</span></div><div><b>${fmt(x.km)}</b><span>kilomètres</span></div><div><b>${fmt(x.eur)} €</b><span>de dons</span></div><div><b>${x.photos}</b><span>images envoyées</span></div><div><b>${x.bonus/(cfg.bonus||1)||0}</b><span>photos bonus</span></div></div></div></article>`).join('')||'<p class="note">Aucun service pour le moment. L\'administrateur doit en ajouter.</p>';
+ $('#feed').innerHTML=runs.map(r=>`<article class="post"><img loading="lazy" src="${r.group||r.shot}" alt="Photo de course"><div><b>${esc(r.name)}</b> ${r.group?'<span class="tag">📸 bonus</span>':''}<br><small>${esc(tn(r.teamId))} · ${r.km} km · ${r.min} min</small></div></article>`).join('')||'<p class="note">Aucune photo pour le moment.</p>';
+ const opts=teams.slice().sort((a,b)=>(a.station+a.service).localeCompare(b.station+b.service)).map(t=>`<option value="${t.id}">${esc(t.station)} – ${esc(t.service)}</option>`).join('');
+ ['#rTeam','#dTeam'].forEach(s=>{const e=$(s),v=e.value;e.innerHTML=opts;if(v)e.value=v});
+ $('#dates').textContent=`Du ${fd(cfg.start)} au ${fd(cfg.end)}`;
+ $('#donNote').textContent=`1 € donné = ${cfg.euro} point(s) pour le service choisi.`;
+ $('#teamList').innerHTML=teams.map(t=>`<div class="row"><div class="nm">${esc(t.service)}<br><span class="note">${esc(t.station)} · ${t.size} pers.</span></div><button class="btn s" data-del="t:${t.id}">Supprimer</button></div>`).join('');
+ $('#admRuns').innerHTML=runs.slice(0,50).map(r=>`<div class="row"><div class="nm">${esc(r.name)} · ${r.km} km<br><span class="note">${esc(tn(r.teamId))}</span></div><button class="btn s" data-shot="${r.id}">Capture</button>${r.group?`<button class="btn s" data-grp="${r.id}">Groupe</button>`:''}<button class="btn s" data-del="r:${r.id}">Supprimer</button></div>`).join('');
+ [['cStart',cfg.start],['cEnd',cfg.end],['cBonus',cfg.bonus],['cEuro',cfg.euro]].forEach(([i,v])=>{const e=$('#'+i);if(document.activeElement!==e)e.value=v});
+}
+$('#chips').onclick=e=>{if(e.target.dataset.p){period=e.target.dataset.p;render()}};
+document.addEventListener('click',e=>{
+ const d=e.target.dataset.del;if(d&&admin){const [k,id]=d.split(':');if(confirm('Supprimer ?'))save(deleteDoc(doc(db,k==='t'?'teams':'runs',id)),'Supprimé')}
+ const sh=e.target.dataset.shot||e.target.dataset.grp;if(sh&&admin){const r=runs.find(x=>x.id===sh);if(r)openLb(e.target.dataset.shot?r.shot:r.group)}
+ if(e.target.tagName==='IMG'&&e.target.closest('.post'))openLb(e.target.src);
+ if(e.target.closest('#lb'))$('#lb').classList.remove('on');
+});
+const openLb=src=>{$('#lbi').src=src;$('#lb').classList.add('on')};
+$('#admLink').onclick=()=>$('#admin').classList.remove('hide');
+const shrink=(f,m=1000,q=.6)=>new Promise((ok,ko)=>{const i=new Image();i.onload=()=>{const k=Math.min(1,m/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',q))};i.onerror=ko;i.src=URL.createObjectURL(f)});
+const closed=()=>cfg.end&&new Date()>new Date(cfg.end+'T23:59:59');
+$('#runForm').onsubmit=async e=>{e.preventDefault();if(closed())return toast('Le challenge est terminé');const b=e.submitter;b.disabled=true;
+ try{const g=$('#rGroup').files[0];
+  await wt(addDoc(collection(db,'runs'),{teamId:$('#rTeam').value,name:$('#rName').value.trim(),km:+$('#rKm').value,min:+$('#rMin').value,shot:await shrink($('#rShot').files[0]),group:g?await shrink(g):null,ts:serverTimestamp()}));
+  e.target.reset();toast('Course enregistrée ✔');location.hash='#actu'}
+ catch(err){fbErr(err)}b.disabled=false};
+$('#donForm').onsubmit=e=>{e.preventDefault();if(closed())return toast('Le challenge est terminé');
+ save(addDoc(collection(db,'donations'),{teamId:$('#dTeam').value,amount:+$('#dAmt').value,name:$('#dName').value.trim(),ts:serverTimestamp()}),'Don enregistré, merci');e.target.reset()};
+$('#pinForm').onsubmit=e=>{e.preventDefault();if($('#pin').value===String(cfg.pin)){admin=true;$('#admLock').classList.add('hide');$('#admBody').classList.remove('hide')}else toast('Code incorrect')};
+$('#teamForm').onsubmit=async e=>{e.preventDefault();if(!firebaseConfig.projectId)return toast('Firebase non configuré');
+ try{const f=$('#tImg').files[0];const t={station:$('#tSt').value.trim(),service:$('#tSv').value.trim(),size:+$('#tN').value,img:f?await shrink(f,700,.65):null};
+  save(addDoc(collection(db,'teams'),t),'Service enregistré');e.target.reset()}catch(err){toast('Erreur : '+err.message)}};
+$('#cfgForm').onsubmit=e=>{e.preventDefault();
+ save(setDoc(doc(db,'settings','main'),{start:$('#cStart').value,end:$('#cEnd').value,bonus:+$('#cBonus').value,euro:+$('#cEuro').value,pin:$('#cPin').value||cfg.pin}),'Paramètres enregistrés')};
+if(firebaseConfig.projectId){
+ onSnapshot(collection(db,'teams'),s=>{teams=s.docs.map(d=>({id:d.id,...d.data()}));render()},fbErr);
+ onSnapshot(query(collection(db,'runs'),orderBy('ts','desc')),s=>{runs=s.docs.map(d=>({id:d.id,...d.data()}));render()},fbErr);
+ onSnapshot(collection(db,'donations'),s=>{dons=s.docs.map(d=>({id:d.id,...d.data()}));render()},fbErr);
+ onSnapshot(doc(db,'settings','main'),s=>{if(s.exists())cfg={...cfg,...s.data()};render()},fbErr);
+}
+$('#logout').onclick=()=>{admin=false;$('#pin').value='';$('#admBody').classList.add('hide');$('#admLock').classList.remove('hide');$('#admin').classList.add('hide');location.hash='#accueil';toast('Déconnecté')};
+const loadImg=src=>new Promise(ok=>{if(!src)return ok(null);const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src=src});
+$('#expBtn').onclick=async()=>{
+ const sc=scores('all');if(!sc.length)return toast('Aucune équipe à exporter');
+ await document.fonts.ready;
+ const imgs=await Promise.all(sc.slice(0,3).map(x=>loadImg(x.t.img)));
+ const rest=sc.slice(3),W=1200,H=700+(rest.length?90+rest.length*60:30);
+ const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+ const F=(w,z)=>`${w} ${z}px "Barlow Condensed","Arial Narrow",sans-serif`,B=(z,w=600)=>`${w} ${z}px Barlow,Arial,sans-serif`;
+ const cut=(t,w)=>{while(t.length>1&&g.measureText(t).width>w)t=t.slice(0,-1);return t};
+ g.fillStyle='#071526';g.fillRect(0,0,W,H);
+ const gr=g.createLinearGradient(0,0,0,220);gr.addColorStop(0,'#0d2340');gr.addColorStop(1,'#071526');g.fillStyle=gr;g.fillRect(0,0,W,220);
+ g.textAlign='center';g.fillStyle='#eaf1fb';g.font=F(800,88);g.fillText('CHALLENGE 2.0',W/2,92);
+ g.fillStyle='#ffc83d';g.font=B(24);g.fillText(`Classement · du ${fd(cfg.start)} au ${fd(cfg.end)}`,W/2,134);
+ g.fillStyle='#8fa5c4';g.font=B(20,400);g.fillText(`${fmt(runs.reduce((a,r)=>a+r.km,0))} km parcourus · ${fmt(dons.reduce((a,d)=>a+d.amount,0))} € de dons récoltés`,W/2,168);
+ const base=620,pos=[[600,210,'#ffc83d',62],[300,150,'#19c3ff',50],[900,110,'#19c3ff',50]];
+ sc.slice(0,3).forEach((x,i)=>{const [cx,h,col,r]=pos[i],top=base-h;
+  g.fillStyle=col;g.beginPath();g.roundRect(cx-110,top,220,h,[14,14,0,0]);g.fill();
+  g.fillStyle=i?'#04111f':'#2a1d00';g.font=F(800,70);g.textAlign='center';g.fillText(i+1,cx,top+66);
+  g.fillStyle='#eaf1fb';g.font=F(800,28);g.fillText(cut(x.t.service,285),cx,top-34);
+  g.fillStyle='#8fa5c4';g.font=B(19);g.fillText(`${fmt(x.per)} pts/pers.`,cx,top-10);
+  const cy=top-62-r;g.save();g.beginPath();g.arc(cx,cy,r,0,7);g.clip();
+  if(imgs[i]){const im=imgs[i],k=Math.max(2*r/im.width,2*r/im.height);g.drawImage(im,cx-im.width*k/2,cy-im.height*k/2,im.width*k,im.height*k)}
+  else{g.fillStyle='#12294a';g.fillRect(cx-r,cy-r,2*r,2*r);g.fillStyle=col;g.font=F(800,60);g.fillText(x.t.service[0].toUpperCase(),cx,cy+20)}
+  g.restore();g.beginPath();g.arc(cx,cy,r,0,7);g.strokeStyle=col;g.lineWidth=5;g.stroke()});
+ if(rest.length){let y=690;g.textAlign='left';g.fillStyle='#eaf1fb';g.font=F(800,38);g.fillText('Les autres équipes',50,y);y+=22;
+  g.fillStyle='#8fa5c4';g.font=B(16);g.textAlign='right';[[840,'Pts/pers.'],[950,'Points'],[1050,'Km'],[1150,'Dons']].forEach(([x,t])=>g.fillText(t,x,y+14));y+=26;
+  rest.forEach((x,i)=>{g.fillStyle=i%2?'#0a1c33':'#0d2340';g.fillRect(40,y,W-80,56);
+   g.textAlign='left';g.fillStyle='#ff5a3c';g.font=F(800,30);g.fillText(i+4,60,y+38);
+   g.fillStyle='#eaf1fb';g.font=B(21,600);g.fillText(cut(x.t.service,520),120,y+25);
+   g.fillStyle='#8fa5c4';g.font=B(15,400);g.fillText(cut(`${x.t.station} · ${x.t.size} pers.`,520),120,y+46);
+   g.textAlign='right';g.fillStyle='#eaf1fb';g.font=F(800,28);
+   [[840,fmt(x.per)],[950,fmt(x.total)],[1050,fmt(x.km)],[1150,`${x.nd} (${fmt(x.eur)} €)`]].forEach(([px,t])=>g.fillText(t,px,y+37));y+=60})}
+ g.textAlign='center';g.fillStyle='#8fa5c4';g.font=B(14,400);g.fillText('Généré le '+new Date().toLocaleDateString('fr-FR'),W/2,H-10);
+ const a=document.createElement('a');a.href=c.toDataURL('image/jpeg',.92);a.download='challenge-2-0-classement.jpg';a.click();toast('Image téléchargée ✔')};
+render();
+</script>
+</body>
+</html>
